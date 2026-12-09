@@ -1,0 +1,14 @@
+# Instalação do ParaView
+/software/ParaView 6.2.0/
+
+# Ficheiros VTK demasiado grandes
+/exercises/vtk9/Polygonal Meshes/leon25_isosurface.vtk
+/exercises/vtk9/output/BH0011_matched_isosurface.vtk
+
+# Ficheiros temporários Python
+__pycache__/
+*.pyc
+
+# Ambientes virtuais
+venv/
+.venv/

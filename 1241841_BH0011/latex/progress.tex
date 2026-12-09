@@ -1,0 +1,158 @@
+%####################################################
+% PIMED Progress Report
+% progress.tex
+% Setptember 2026
+%####################################################
+\documentclass[11pt,a4paper,oneside]{article}
+
+\usepackage{setspace}
+\usepackage[top=1cm,left=2cm,right=2cm,bottom=1.5cm]{geometry}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{subfigure}
+
+\usepackage{hyperref}
+
+\usepackage{pgfplotstable}
+\usepackage{booktabs}
+\pgfplotsset{compat=1.18}
+
+% ===================================================
+\begin{document}
+% ===================================================
+
+% Include the header file "header.tex"
+% ---------------------------------------------------
+% The contents of the header file must match the project folder name
+% <observer_dataset>, e.g., for project folder <1234567_XY0001>, the
+% contents of file "header.tex" must be:
+% \def \Observer {1234567} % 7 digits
+% \def \Dataset  {XY0001}  % 2 letters + 4 digits
+\include{header}
+
+% Observer -- Dataset
+% Date
+\begin{center}
+\textbf{\Observer} -- \textbf{\Dataset}\\
+\today
+\end{center}
+
+\noindent \textbf{Manual Segmentation} \\
+\textcolor[rgb]{0.4,0.4,0.4}{(source files "../itksnap/snapshot*.png")}
+
+% ---------------------------------------------------
+% Generate files "snapshot*.png" with itk-SNAP!
+% (files "../itksnap/snapshot*.png").
+% ---------------------------------------------------
+\begin{figure}[!htb]
+		
+		\centering{
+			\subfigure[labels 1 to 5 (Optic)]{\includegraphics[width=0.40\textwidth]{../itksnap/snapshot0001.png}} 
+			\quad \quad
+			\subfigure[labels 6 to 8, 17 (Inlets)]{\includegraphics[width=0.40\textwidth]{../itksnap/snapshot0002.png}}
+		}
+		\centering{
+			\subfigure[labels 9 to 11, 17 (Cerebral)]{\includegraphics[width=0.40\textwidth]{../itksnap/snapshot0003.png}}
+			\quad \quad
+			\subfigure[labels 7 and 8, 12 to 14, 17 (Cerebellar)]{\includegraphics[width=0.40\textwidth]{../itksnap/snapshot0004.png}}
+		}
+		\centering{
+			\subfigure[labels 6, 9 and 10, 17 (Anterior)]{\includegraphics[width=0.40\textwidth]{../itksnap/snapshot0005.png}}
+			\quad \quad
+			\subfigure[labels 7 and 8, 11 to 14, 17 (Posterior)]{\includegraphics[width=0.40\textwidth]{../itksnap/snapshot0006.png}}
+		}
+	%\caption[itk-SNAP Snapshots]{ \label{fig:Snapshots}
+	%itk-SNAP: snapshots of 3D views.}	
+\end{figure}
+
+
+% ===================================================
+\pagebreak
+% ===================================================
+
+
+% Observer -- Dataset
+% Date
+\begin{center}
+\textbf{\Observer} -- \textbf{\Dataset}\\
+\today
+\end{center}
+
+\noindent \textbf{Volumes and Statistics} \\
+\textcolor[rgb]{0.4,0.4,0.4}{(source file "../itksnap/volumes.txt")}
+
+% ---------------------------------------------------
+% Generate files "volumes.txt" with itk-SNAP!
+% (file "../itksnap/volumes.txt").
+% ---------------------------------------------------
+
+\pgfplotstableread[col sep=tab]{../itksnap/volumes.txt}\mydata
+
+\begin{table}[htbp]
+    \centering
+    %\caption{ITK-SNAP volumes and statistics.}
+    %\label{tab:volumes}
+
+    \begingroup
+    \setlength{\tabcolsep}{5mm} 			
+    \renewcommand{\arraystretch}{1.15}
+    
+    \pgfplotstabletypeset[
+        columns/Label Id/.style={
+            column name={ID}, column type={c}
+        },
+        columns/Label Name/.style={
+            column name={Label}, 
+			column type={l}, 
+			string type
+        },
+        columns/Number Of Voxels/.style={
+            column name={Voxels},
+			column type={r},
+			fixed, 
+			1000 sep={\,}, 
+			precision=0
+        },
+        columns/Volume (mm^3)/.style={
+            column name={Volume},
+			column type={r},
+			fixed,
+			1000 sep={\,},
+			fixed zerofill,
+			precision=2
+        },
+        columns/Image mean (BG0003_matched)/.style={
+            column name={Mean},
+			column type={r},
+			fixed,
+			1000 sep={\,},
+			fixed zerofill,
+			precision=0
+        },
+        columns/Image stdev (BG0003_matched)/.style={
+            column name={Stdev},
+			column type={r},
+			fixed,
+			1000 sep={\,},
+			fixed zerofill,
+			precision=0
+        },
+        every head row/.style={
+            before row=\toprule,
+            after row=\midrule
+        },
+        every last row/.style={
+            after row=\bottomrule
+        }
+    ]{\mydata}
+		
+		\endgroup
+
+\end{table}
+
+%\bigskip
+\vfill
+
+% ===================================================
+\end{document}
+% ===================================================

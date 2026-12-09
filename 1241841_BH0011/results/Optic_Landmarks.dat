@@ -1,0 +1,6 @@
+# observer dataset structure objecto feature value
+1234567 BH0011 OpticEye objecto0 Centroid 31.004 60.427 -53.007
+1234567 BH0011 OpticEye objecto1 Centroid -31.581 61.723 -52.228
+1234567 BH0011 OpticNerve objecto0 Centroid -22.190 41.226 -48.683
+1234567 BH0011 OpticNerve objecto1 Centroid 22.455 39.969 -48.706
+1234567 BH0011 OpticChiasm objecto0 Centroid -0.407 16.384 -40.529

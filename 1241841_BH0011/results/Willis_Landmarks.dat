@@ -1,0 +1,6 @@
+# observer dataset structure objecto landmark x(mm) y(mm) z(mm)
+1234567 BH0011 OpticEye objecto0 Centroid 31.004 60.427 -53.007
+1234567 BH0011 OpticEye objecto1 Centroid -31.581 61.723 -52.228
+1234567 BH0011 Bifurcation objecto0 Centroid -0.649 -0.032 -45.113
+1234567 BH0011 Bifurcation objecto1 Centroid 12.920 14.187 -32.881
+1234567 BH0011 Bifurcation objecto2 Centroid -13.884 15.611 -33.977
